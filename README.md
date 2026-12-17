@@ -50,3 +50,32 @@ You can also open the file with [DB Browser for SQLite](https://sqlitebrowser.or
 To start fresh, delete `data/assignment.db`.
 
 **Assumptions:** see notes/p1-assumptions.md.
+
+## Problem 2: Student Scores → Average → Bar Chart
+
+Loads student test scores, calculates the average, and draws a bar chart.
+
+**How it works:** `fetch_scores()` loads the raw records → `clean_score()` drops invalid rows → `average_score()` computes the mean of valid scores → `make_chart()` draws and saves the bar chart.
+
+### Run it
+
+```bash
+python -m src.p2_scores
+```
+
+Expected output:
+
+```
+Average score: 79.12
+Chart saved to data/scores_chart.png
+```
+
+### Check that it works
+
+| What to check | Command | Expected |
+| --- | --- | --- |
+| Average is correct | `python -m src.p2_scores` | prints `Average score: 79.12` |
+| Chart is created | open `data/scores_chart.png` | bar chart with 8 students (3 bad rows excluded) |
+| Tests pass | `python -m pytest -v` | all `test_p2_scores.py` tests pass |
+
+**Assumptions:** see notes/p2-assumptions.md.
