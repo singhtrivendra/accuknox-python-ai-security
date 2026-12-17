@@ -7,6 +7,7 @@
 - Missing year: if there is no year, I store it as empty (NULL in the database).
 - Missing title: if there is no title, I skip that book, because a book without a title is not useful.
 - Subtitle: I ignore the subtitle and store only the main title.
-- Limit: by default I fetch 10 books. This can be changed with the --limit option.
+- Limit: I fetch 10 books. The search word and the limit are set inside `main()`, so to search for something else I edit those two lines in the code.
 - Duplicates: a book with the same title and author is stored only once, even if I run the script many times.
+- Error handling: I did not add a try/except around the API call. If the network is down, the script just crashes with a normal Python error.
 - Known limitation: author names are stored exactly as the API returns them, so spelling variants (e.g. "Allen B. Downey" and "Allen Downey") are not merged.
