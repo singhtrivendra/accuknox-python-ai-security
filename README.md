@@ -1,2 +1,52 @@
-# accuknox-python-ai-security
-Hands-on Python engineering and AI security preparation covering API integration, SQLite, data processing, testing, RAG, LLM security, and runtime container security
+## Problem 1: Books API → SQLite → display
+
+Fetches books from the Open Library API, stores them in SQLite and prints them as a table.
+
+**How it works:** `fetch_books()` calls the API → `normalize()` cleans each record → `save_books()` stores them → `display()` prints the table.
+
+### Run it
+
+```bash
+python -m src.p1_books
+```
+
+The query (`"python"`) and limit (`10`) are fixed inside `main()` — edit those two lines in `src/p1_books.py` to search for something else.
+
+Expected output (first run):
+
+```
+Fetched 10, saved 10 new
+Title                                         Author                         Year
+----------------------------------------------------------------------------------
+Programming Python                            Mark Lutz                      1996
+...
+```
+
+### Check that it works
+
+| What to check | Command | Expected |
+| --- | --- | --- |
+| Real data is fetched | `python -m src.p1_books` | a table of 10 real books |
+| No duplicates on re-run | run the same command again | `saved 0 new` |
+| Known limitation | turn off internet and run the command | the script crashes with a `requests` error (no error handling) |
+
+### Look inside the database
+
+The data is stored in `data/assignment.db`. To view it from Python:
+
+```bash
+python
+```
+
+```python
+from src.db import get_connection
+conn = get_connection()
+for row in conn.execute("SELECT * FROM books"):
+    print(dict(row))
+```
+
+You can also open the file with [DB Browser for SQLite](https://sqlitebrowser.org/).
+
+To start fresh, delete `data/assignment.db`.
+
+**Assumptions:** see notes/p1-assumptions.md.
