@@ -9,3 +9,4 @@
 - Subtitle: I ignore the subtitle and store only the main title.
 - Limit: by default I fetch 10 books. This can be changed with the --limit option.
 - Duplicates: a book with the same title and author is stored only once, even if I run the script many times.
+- Known limitation: author names are stored exactly as the API returns them, so spelling variants (e.g. "Allen B. Downey" and "Allen Downey") are not merged.
