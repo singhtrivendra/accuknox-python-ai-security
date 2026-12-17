@@ -1,0 +1,11 @@
+# Problem 1: Assumptions
+
+- API: I use the Open Library Search API (https://openlibrary.org/search.json) because it is free, public and needs no API key, so anyone can run my code.
+- Fields: I only keep title, author and first_publish_year. The API returns many other fields, but the task does not need them, so I ignore them.
+- Multiple authors: author_name is a list, so I join all names with commas into one text, for example "Mark Lutz, David Ascher".
+- Missing author: if there is no author, I store "Unknown".
+- Missing year: if there is no year, I store it as empty (NULL in the database).
+- Missing title: if there is no title, I skip that book, because a book without a title is not useful.
+- Subtitle: I ignore the subtitle and store only the main title.
+- Limit: by default I fetch 10 books. This can be changed with the --limit option.
+- Duplicates: a book with the same title and author is stored only once, even if I run the script many times.
