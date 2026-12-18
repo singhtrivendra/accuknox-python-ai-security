@@ -79,3 +79,31 @@ Chart saved to data/scores_chart.png
 | Tests pass | `python -m pytest -v` | all `test_p2_scores.py` tests pass |
 
 **Assumptions:** see notes/p2-assumptions.md.
+
+## Problem 3: CSV → SQLite
+
+Reads user data (name, email) from a CSV file and inserts it into SQLite.
+
+**How it works:** `read_users_csv()` loads the raw rows → `clean_user()` drops rows with a missing name or email → `save_users()` inserts the valid rows.
+
+### Run it
+
+```bash
+python -m src.p3_csv_import
+```
+
+Expected output (first run):
+
+```
+Read 5 valid users, saved 4 new
+```
+
+### Check that it works
+
+| What to check | Command | Expected |
+| --- | --- | --- |
+| Valid rows are inserted | `python -m src.p3_csv_import` | `Read 5 valid users, saved 4 new` |
+| No duplicates on re-run | run the same command again | `saved 0 new` |
+| Tests pass | `python -m pytest -v` | all `test_p3_csv_import.py` tests pass |
+
+**Assumptions:** see notes/p3-assumptions.md.
