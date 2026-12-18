@@ -1,0 +1,13 @@
+[
+  {"name": "Asha", "score": 82},
+  {"name": "Rahul", "score": 74},
+  {"name": "Priya", "score": 91},
+  {"name": "Vikram", "score": 66},
+  {"name": "Sneha", "score": 88},
+  {"name": "Arjun", "score": 79},
+  {"name": "Meera", "score": 95},
+  {"name": "Karan", "score": 58},
+  {"name": "Bad Row", "score": "abc"},
+  {"name": "Too High", "score": 105},
+  {"name": "No Score"}
+]
